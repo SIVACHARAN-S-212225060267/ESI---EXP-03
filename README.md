@@ -1,68 +1,63 @@
 # ESI---EXP-03
 
-# Automatic-Motion-Activated-Security-using-PIR-Sensor
-## AIM:
-             To detect motion using a PIR sensor connected to an Arduino and trigger an LED (using the built-in LED) when motion is sensed.
-             
-## Hardware / Software Tools required:
-1.         Arduino Uno R3 – 1 No
-2.        PIR Sensor – 1 No
-3.        LED (in-built on Arduino pin 13) – 1 No
-4.        220-ohm resistor – 1 No (used with external LED if necessary)
-5.        Breadboard – 1 No
-6.        Jumper wires – As required
-7.        USB Cable – 1 No (for uploading code and powering Arduino)
-8.        Computer with Tinkercad or Arduino IDE installed
+# EXP 03 – IMPLEMENTATION OF AN AUTOMATIC MOTION-ACTIVATED SECURITY SYSTEM USING A PIR SENSOR
 
-## Theory:
+**Name:** SIVACHARAN S
+**Register Number:** 212225060267
 
-     Passive Infrared (PIR) sensors are electronic devices that detect motion by sensing infrared radiation emitted by objects. Every object with a temperature above absolute zero emits infrared radiation. The PIR sensor detects this radiation and can sense motion when a warm object, such as a human body, passes within its detection range. The sensor contains a pair of pyroelectric sensors housed under a Fresnel lens, which focuses the infrared signals onto the sensor surface. When the infrared levels change rapidly between the two pyroelectric sensors—such as when a person walks by—the sensor outputs a HIGH signal indicating motion detection.
-PIR sensors are widely used in motion detection systems, security alarms, automatic lighting systems, and smart surveillance. They are popular due to their low power consumption, affordability, and ease of integration with microcontrollers such as the Arduino Uno. The sensor typically has three pins: VCC (power), GND (ground), and OUT (signal). When idle, the output pin remains LOW. Once motion is detected, the sensor sends a HIGH signal to the microcontroller, which can be used to trigger a response such as turning on an LED or activating an alarm.
-In this experiment, the PIR sensor is connected to an Arduino Uno board. The VCC pin of the sensor is connected to the 5V supply of the Arduino to power the sensor. The GND pin is connected to the Arduino’s ground. The OUT pin is connected to a digital input pin (pin 2 in this case) of the Arduino. The Arduino continuously monitors the state of the signal pin. If the signal pin goes HIGH, it means the sensor has detected motion, and the Arduino is programmed to turn ON the built-in LED on pin 13. If no motion is detected, the signal remains LOW, and the LED is turned OFF.
-Circuit Diagram:
+## AIM
+To detect motion using a PIR sensor connected to an Arduino Uno and turn on an LED when motion is sensed.
 
-## Procedure: //Modify based on your circuit
+## HARDWARE / SOFTWARE TOOLS REQUIRED
+1. Arduino Uno R3 – 1
+2. PIR sensor – 1
+3. LED (built-in on pin 13) – 1
+4. 220 Ω resistor – 1 (only if an external LED is used)
+5. Breadboard – 1
+6. Jumper wires – as required
+7. USB cable – 1
+8. Computer with Tinkercad or Arduino IDE
 
-Step 1: Set Up the Tinkercad Environment
-1.        Log in to Tinkercad: Open https://www.tinkercad.com in your browser and log in to your account.
-2.        Create a New Circuit: In the Tinkercad dashboard, click on “Circuits” and then select “Create New Circuit” to open a new simulation workspace.
-3.        
-Step 2: Add Components to the Circuit
-1.        Arduino Uno: Drag and drop the Arduino Uno R3 board from the components panel into your workspace.
-2.        PIR Sensor: Search for the PIR sensor in the components panel and drag it into the workspace.
-3.        LED (optional): The project uses the built-in LED on pin 13, but if preferred, you can add an external LED to visualize the output.
-4.        Resistor (for external LED): Use a 220-ohm resistor in series with the external LED (if added) to limit current.
-5.        Jumper Wires: Use jumper wires to make all necessary connections between the Arduino, sensor, and other components.
+## THEORY
+A Passive Infrared (PIR) sensor detects motion by sensing changes in the infrared radiation given off by warm objects such as the human body. It contains two pyroelectric elements behind a Fresnel lens. When a warm object moves across its field of view, the infrared level on the two elements changes, and the sensor drives its output pin HIGH.
 
-Step 3: Connect the PIR Sensor to the Arduino
-1.        PIR Sensor Pin Connections:
-o        VCC (Power Pin): Connect to the 5V pin on the Arduino.
-o        GND (Ground Pin): Connect to the GND pin on the Arduino.
-o        OUT (Signal Pin): Connect to digital pin 2 on the Arduino.
-2.        Optional LED Wiring (if external LED used):
-o        Anode (+) of LED: Connect to digital pin 13 via a 220-ohm resistor.
-o        Cathode (–) of LED: Connect to GND on the Arduino.
+PIR sensors are cheap, use very little power and are easy to connect to a microcontroller, so they are common in security alarms, automatic lighting and surveillance systems. The sensor has three pins: VCC, GND and OUT. OUT stays LOW when there is no motion and goes HIGH when motion is detected.
 
-Step 4: Write the Arduino Code
-1.        Open Code Editor: In the Tinkercad workspace, click on the “Code” button at the top right to access the code editor.
-2.        Switch to Text Mode: Select “Text” from the drop-down to write custom C/C++ code.
+In this experiment, VCC is connected to the Arduino 5V pin, GND to ground and OUT to digital pin 7. The Arduino keeps reading pin 7. When it reads HIGH, it turns on the LED on pin 13 and prints "Motion Detected"; otherwise it turns the LED off and prints "No Motion".
 
-Step 5: Simulate the Circuit
-1.        Start Simulation: Click the “Start Simulation” button at the top of the workspace.
-2.        Test PIR Sensor: Move the virtual motion object (blue ball) into the sensor range. The LED should turn ON when motion is detected and OFF when no motion is detected.
+## PROCEDURE
+### Step 1: Set up Tinkercad
+1. Log in to https://www.tinkercad.com.
+2. Go to **Circuits → Create New Circuit**.
 
-Step 6: Troubleshoot and Refine
-1.        Check Wiring: Ensure all connections between the PIR sensor, Arduino, and (optional) LED are correctly made.
-2.        Review Code: Make sure the code is properly uploaded and written without syntax errors.
-3.        Adjust Sensor Angle: If necessary, reposition the sensor or increase detection range in simulation to trigger motion detection.
+### Step 2: Add components
+1. Drag an Arduino Uno R3 into the workspace.
+2. Add a PIR sensor.
+3. Optionally add an external LED with a 220 Ω resistor.
 
-Step 7: Save Your Work
-1.        Stop Simulation: Click the “Stop Simulation” button once testing is complete.
-2.        Save the Circuit: Click “Save” at the top of the screen to store your design and code for future use.
+### Step 3: Make the connections
+1. PIR VCC → Arduino 5V
+2. PIR GND → Arduino GND
+3. PIR OUT → Arduino digital pin 7
+4. External LED (optional): anode → pin 13 through 220 Ω, cathode → GND
 
+### Step 4: Write the code
+1. Click **Code** and switch to **Text** mode.
+2. Type the program given below.
 
-# Code:
-```
+### Step 5: Simulate
+1. Click **Start Simulation**.
+2. Move the motion object into the sensor's range and check that the LED turns ON, and OFF when the object leaves.
+
+### Step 6: Troubleshoot
+1. Recheck the wiring and code if the LED does not respond.
+2. Reposition the object or sensor if motion is not detected.
+
+### Step 7: Save
+1. Stop the simulation and click **Save**.
+
+## PROGRAM
+```cpp
 int ledPin = 13;
 int inPin = 7;
 
@@ -87,13 +82,8 @@ void loop() {
 }
 ```
 
+## OUTPUT
+<img width="1015" height="485" alt="Output" src="https://github.com/user-attachments/assets/7e40e54a-0c0d-4db6-8243-45c90d95edbd" />
 
-# Output:
-
-<img width="1015" height="485" alt="image" src="https://github.com/user-attachments/assets/7e40e54a-0c0d-4db6-8243-45c90d95edbd" />
-
-
-
-
-# Result:
-The PIR sensor successfully detected motion and triggered the Arduino to turn ON the built-in LED. The LED remained OFF when no motion was present, confirming correct circuit and code functionality.
+## RESULT
+The PIR sensor detected motion and the Arduino turned on the LED. The LED stayed off when there was no motion, confirming that the circuit and program work correctly.
